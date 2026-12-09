@@ -7,7 +7,7 @@
 <title>Hôm Nay Ăn Gì? — Chạm Nhẹ Tiêu Chí, Tìm Món Hợp Ý</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
 <style>
-:root{--bg:#0f0e0d;--surface:#171614;--surface-2:#1f1d1b;--border:#2a2724;--border-hover:#423d38;--text:#f3f1ed;--text-secondary:#9c968e;--text-muted:#8a847b;--accent:#e07a38;--accent-soft:rgba(224,122,56,.12);--accent-border:rgba(224,122,56,.45);--gold:#d9a05b;--heart:#ff5c77;--heart-soft:rgba(255,92,119,.12);--heart-border:rgba(255,92,119,.45);--grab:#00b14f;--radius:12px;--t:.2s cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--bg:#0f0e0d;--surface:#171614;--surface-2:#1f1d1b;--border:#2a2724;--border-hover:#423d38;--text:#f3f1ed;--text-secondary:#9c968e;--text-muted:#8a847b;--accent:#e07a38;--accent-soft:rgba(224,122,56,.12);--accent-border:rgba(224,122,56,.45);--gold:#d9a05b;--heart:#ff5c77;--heart-soft:rgba(255,92,119,.12);--heart-border:rgba(255,92,119,.45);--grab:#00b14f;--radius:12px;--t:.2s cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
 html,body{max-width:100%;overflow-x:clip}
 body{font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:32px 20px 80px}
@@ -16,7 +16,7 @@ header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
 .brand-title{font-size:1.75rem;font-weight:700;letter-spacing:-.03em}
 .brand-sub{font-size:.88rem;color:var(--text-secondary);margin-top:4px}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-button,a.btn-link{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all var(--t)}
+:where(button,a.btn-link){font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all var(--t)}
 button:focus-visible,a.btn-link:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .btn-ghost{color:var(--text-secondary);font-size:.85rem;font-weight:500;padding:9px 14px;border-radius:8px}
@@ -25,8 +25,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .btn-outline:hover{border-color:var(--border-hover);background:var(--surface-2)}
 .btn-accent{background:var(--accent);color:#1c0f06;font-size:.88rem;font-weight:600;padding:10px 18px;border-radius:8px}
 .btn-accent:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
-.btn-grab{font-size:.84rem;font-weight:600;padding:9px 13px;border-radius:8px;border:1px solid rgba(0,177,79,.4);background:rgba(0,177,79,.12);color:#3dd67d}
-.btn-grab:hover{background:rgba(0,177,79,.22);border-color:var(--grab)}
+.btn-grab{font-size:.84rem;font-weight:600;padding:9px 13px;border-radius:8px;border:1px solid rgba(0,177,79,.45);background:rgba(0,177,79,.14);color:#3dd67d}
+.btn-grab:hover{background:rgba(0,177,79,.24);border-color:var(--grab)}
+.grab-logo{height:15px;width:auto;display:block;flex-shrink:0}
 .btn-fav-spot.saved{border-color:var(--heart-border);background:var(--heart-soft);color:var(--heart)}
 .controls{margin-bottom:28px;width:100%}
 .search-wrap{position:relative;margin-bottom:16px}
@@ -168,7 +169,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
-  <div class="spotlight" id="spotlight" aria-live="polite">
+  <div class="spotlight" id="spotlight" aria-live="polite" aria-busy="false">
     <div class="spot-info">
       <div class="spot-label">Gợi ý hôm nay</div>
       <div class="spot-name" id="spotTitle"></div>
@@ -178,7 +179,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="spot-actions">
       <button class="btn-outline btn-fav-spot" id="btnSpotFav" aria-pressed="false">♡ Lưu món</button>
       <a class="btn-link btn-outline" id="btnFindMap" href="#" target="_blank" rel="noopener noreferrer">📍 Tìm quán</a>
-      <a class="btn-link btn-grab" id="btnOrderGrab" href="#" target="_blank" rel="noopener noreferrer">🛵 Đặt Grab</a>
+      <a class="btn-link btn-grab" id="btnOrderGrab" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="grab-logo" viewBox="0 0 62 24" fill="none" aria-hidden="true">
+          <path d="M12.5 4.2C7.4 4.2 3.5 7.9 3.5 12.6C3.5 17.4 7.3 20.8 12.3 20.8C16.7 20.8 20.1 18.1 20.5 13.8V11.6H12.2V14.7H16.8C16.2 16.5 14.5 17.6 12.3 17.6C9.2 17.6 7 15.5 7 12.6C7 9.7 9.3 7.4 12.4 7.4C14.2 7.4 15.7 8.1 16.7 9.3L19.3 6.9C17.6 5.1 15.3 4.2 12.5 4.2Z" fill="#00B14F"/>
+          <path d="M23.2 8.8H26.4V10.6C27.1 9.2 28.4 8.5 30.1 8.5C30.6 8.5 31.1 8.6 31.5 8.7V11.9C30.9 11.7 30.3 11.6 29.7 11.6C27.7 11.6 26.5 12.8 26.5 15V20.5H23.2V8.8Z" fill="#00B14F"/>
+          <path d="M41.3 8.8H44.5V20.5H41.3V19C40.4 20.1 39 20.8 37.3 20.8C34.1 20.8 31.7 18.2 31.7 14.6C31.7 11.1 34.1 8.5 37.3 8.5C39 8.5 40.4 9.2 41.3 10.3V8.8ZM38.1 17.8C39.9 17.8 41.3 16.5 41.3 14.6C41.3 12.8 39.9 11.5 38.1 11.5C36.3 11.5 35 12.8 35 14.6C35 16.5 36.3 17.8 38.1 17.8Z" fill="#00B14F"/>
+          <path d="M47.5 3.8H50.8V10.2C51.7 9.1 53.1 8.5 54.7 8.5C57.9 8.5 60.3 11.1 60.3 14.6C60.3 18.2 57.9 20.8 54.7 20.8C53 20.8 51.6 20.1 50.7 18.9V20.5H47.5V3.8ZM53.9 17.8C55.7 17.8 57 16.5 57 14.6C57 12.8 55.7 11.5 53.9 11.5C52.1 11.5 50.7 12.8 50.7 14.6C50.7 16.5 52.1 17.8 53.9 17.8Z" fill="#00B14F"/>
+        </svg>
+        <span>Đặt món</span>
+      </a>
       <button class="btn-accent" id="btnReroll">↻ Đổi món</button>
       <button class="btn-close-spot" id="btnCloseSpot" title="Đóng thanh gợi ý" aria-label="Đóng thanh gợi ý">✕</button>
     </div>
@@ -226,7 +235,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 /* ---------- Nhãn & tuỳ chọn ---------- */
 const CAT_LABELS = {
-  "com":"Cơm & Món Mặn","soi":"Phở – Bún – Mì","sang":"Bánh Mì – Xôi – Cháo","cuon":"Món Cuốn & Bánh Mặn",
+  "com":"Cơm & Món Mặn","soi":"Phở – Bún – Mì","banh-mi":"Bánh Mì – Xôi – Cháo","cuon":"Món Cuốn & Bánh Mặn",
   "au-a":"Âu – Á & Fast Food","an-vat":"Ăn Vặt Đường Phố","lau-nuong":"Lẩu – Nướng","trang-mieng":"Tráng Miệng – Bánh – Trà"
 };
 const OPTIONS = {
@@ -244,21 +253,46 @@ const LABELS = {
   sang:"Bữa sáng",chinh:"Bữa chính",vat:"Ăn vặt / Tráng miệng",re:"≤ 35k",vua:"35k – 75k",cao:"> 75k",
   "no-bung":"No chắc bụng",healthy:"Nhẹ bụng","giai-nhiet":"Giải nhiệt",nhom:"Đi nhóm"
 };
-const EMOJI_BY_CAT = {"trang-mieng":"🍰",com:"🍛",soi:"🍜",sang:"🥖",cuon:"🌯","au-a":"🍝","an-vat":"🍢","lau-nuong":"🍲"};
+const EMOJI_BY_CAT = {"trang-mieng":"🍰",com:"🍛",soi:"🍜","banh-mi":"🥖",cuon:"🌯","au-a":"🍝","an-vat":"🍢","lau-nuong":"🍲"};
 
 /* ---------- Tiện ích ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const validOpt = (k, v, def) => OPTIONS[k].some(([opt]) => opt === v) ? v : def;
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const smooth = () => reducedMotion() ? "auto" : "smooth";
 
 const STORE_KEY = "customFoods_v3";
 const FAV_KEY = "favFoods_v1";
 
+function newId() { return "c" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); }
+
 function loadCustom() {
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
-    return Array.isArray(data) ? data.filter(f => f && typeof f.name === "string").map(f => ({ ...f, custom: true })) : [];
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter(f => f && typeof f.name === "string" && f.name.trim())
+      .map(f => {
+        const mappedCat = f.cat === "sang" ? "banh-mi" : f.cat;
+        const cat = CAT_LABELS[mappedCat] ? mappedCat : "trang-mieng";
+        return {
+          id: typeof f.id === "string" && f.id ? f.id : newId(),
+          custom: true,
+          name: f.name.trim(),
+          cat,
+          temp: validOpt("temp", f.temp, "nguoi"),
+          type: validOpt("type", f.type, "kho"),
+          taste: validOpt("taste", f.taste, "dam-da"),
+          meal: validOpt("meal", f.meal, "chinh"),
+          budget: validOpt("budget", f.budget, "vua"),
+          vibe: validOpt("vibe", f.vibe, "no-bung"),
+          price: typeof f.price === "string" && f.price.trim() ? f.price.trim() : "30.000đ - 45.000đ",
+          emoji: typeof f.emoji === "string" && f.emoji.trim() ? f.emoji : (EMOJI_BY_CAT[cat] || "🍽️")
+        };
+      });
   } catch { return []; }
 }
 function saveCustom() {
@@ -268,7 +302,7 @@ function saveCustom() {
 function loadFavs() {
   try {
     const data = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
-    return new Set(Array.isArray(data) ? data : []);
+    return new Set(Array.isArray(data) ? data.filter(id => typeof id === "string") : []);
   } catch { return new Set(); }
 }
 function saveFavs() {
@@ -306,7 +340,7 @@ const RAW_FOODS = [
   ["Cơm bò lúc lắc khoai tây chiên", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🥩"],
   ["Cơm bò xào hoa thiên lý", "com", "nong", "kho", "thanh-dam", "chinh", "vua", "healthy", "45.000đ - 60.000đ", "🥬"],
   ["Cơm mực xào cần tỏi", "com", "nong", "kho", "thanh-dam", "chinh", "vua", "healthy", "45.000đ - 65.000đ", "🦑"],
-  ["Cơm trứng đúc thịt băm", "com", "nong", "kho", "thanh-dam", "chinh", "re", "no-bung", "30.000đ - 40.000đ", "🍳"],
+  ["Cơm trứng đúc thịt băm", "com", "nong", "kho", "thanh-dam", "chinh", "vua", "no-bung", "30.000đ - 40.000đ", "🍳"],
   ["Cơm chả lá lốt nướng", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "35.000đ - 45.000đ", "🌿"],
   ["Cơm nem rán Hà Nội", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "35.000đ - 50.000đ", "🥢"],
   ["Cơm canh cua rau đay cà pháo", "com", "nguoi", "nuoc", "thanh-dam", "chinh", "vua", "giai-nhiet", "35.000đ - 50.000đ", "🦀"],
@@ -317,7 +351,7 @@ const RAW_FOODS = [
   ["Cơm thịt heo chiên xù Nhật (Katsudon)", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🍱"],
   ["Cơm bò hầm hành tây Nhật (Gyudon)", "com", "nong", "kho", "ngot", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🥩"],
   ["Cơm cà ri gà Nhật Bản", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🍛"],
-  ["Cơm chay thập cẩm", "com", "nguoi", "kho", "thanh-dam", "chinh", "re", "healthy", "25.000đ - 40.000đ", "🥗"],
+  ["Cơm chay thập cẩm", "com", "nguoi", "kho", "thanh-dam", "chinh", "vua", "healthy", "25.000đ - 40.000đ", "🥗"],
   ["Phở bò tái chín", "soi", "nong", "nuoc", "thanh-dam", "sang", "vua", "no-bung", "45.000đ - 65.000đ", "🍜"],
   ["Phở bò sốt vang", "soi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "50.000đ - 70.000đ", "🍲"],
   ["Phở gà ta chặt", "soi", "nong", "nuoc", "thanh-dam", "sang", "vua", "healthy", "45.000đ - 65.000đ", "🍗"],
@@ -354,7 +388,7 @@ const RAW_FOODS = [
   ["Mì Quảng ếch", "soi", "nong", "nuoc", "chua-cay", "chinh", "vua", "no-bung", "45.000đ - 60.000đ", "🐸"],
   ["Cao lầu Hội An", "soi", "nguoi", "kho", "dam-da", "chinh", "vua", "no-bung", "40.000đ - 55.000đ", "🥢"],
   ["Mì xào giòn hải sản", "soi", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "50.000đ - 70.000đ", "🦐"],
-  ["Mì Indomie trộn trứng lòng đào", "soi", "nong", "kho", "dam-da", "vat", "re", "no-bung", "25.000đ - 40.000đ", "🍳"],
+  ["Mì Indomie trộn trứng lòng đào", "soi", "nong", "kho", "dam-da", "vat", "vua", "no-bung", "25.000đ - 40.000đ", "🍳"],
   ["Mì cay hải sản cấp độ 7", "soi", "nong", "nuoc", "chua-cay", "vat", "vua", "nhom", "45.000đ - 65.000đ", "🔥"],
   ["Mì tương đen Hàn Quốc (Jajangmyeon)", "soi", "nong", "kho", "ngot", "chinh", "vua", "no-bung", "50.000đ - 70.000đ", "🍝"],
   ["Mì lạnh Hàn Quốc (Naengmyeon)", "soi", "lanh", "nuoc", "chua-cay", "chinh", "vua", "giai-nhiet", "55.000đ - 75.000đ", "❄️"],
@@ -363,36 +397,36 @@ const RAW_FOODS = [
   ["Hủ tiếu Nam Vang", "soi", "nong", "nuoc", "thanh-dam", "sang", "vua", "no-bung", "45.000đ - 65.000đ", "🍜"],
   ["Bánh đa cua Hải Phòng", "soi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🦀"],
   ["Bánh canh cua giò heo", "soi", "nong", "nuoc", "dam-da", "chinh", "vua", "no-bung", "45.000đ - 65.000đ", "🦀"],
-  ["Bánh mì pate trứng chả", "sang", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🥖"],
-  ["Bánh mì chảo đầy đủ", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🍳"],
-  ["Bánh mì sốt vang", "sang", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🍲"],
-  ["Bánh mì thịt xiên nướng", "sang", "nong", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🍢"],
-  ["Bánh mì dân tổ", "sang", "nong", "kho", "dam-da", "vat", "re", "no-bung", "25.000đ - 35.000đ", "🥖"],
-  ["Bánh mì heo quay da giòn", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "25.000đ - 40.000đ", "🥓"],
-  ["Bánh mì gà xé sốt bơ", "sang", "nguoi", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🍗"],
-  ["Bánh mì bò kho", "sang", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🍲"],
-  ["Bánh mì xíu mại Đà Lạt", "sang", "nong", "nuoc", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🥣"],
-  ["Bánh mì phá lấu", "sang", "nong", "nuoc", "dam-da", "vat", "vua", "no-bung", "30.000đ - 45.000đ", "🥘"],
-  ["Bánh mì que Hải Phòng", "sang", "nong", "kho", "chua-cay", "vat", "re", "healthy", "15.000đ - 25.000đ", "🥖"],
-  ["Bánh mì Thổ Nhĩ Kỳ (Doner Kebab)", "sang", "nong", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🥙"],
-  ["Xôi xéo hành phi ruốc", "sang", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🍚"],
-  ["Xôi thịt kho trứng cút", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "30.000đ - 45.000đ", "🥚"],
-  ["Xôi gà nấm xì dầu", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🍗"],
-  ["Xôi chả mực Hạ Long", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🦑"],
-  ["Xôi chim bồ câu", "sang", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "45.000đ - 65.000đ", "🐦"],
-  ["Xôi lòng gà trứng non", "sang", "nong", "kho", "dam-da", "vat", "vua", "no-bung", "35.000đ - 50.000đ", "🍳"],
-  ["Xôi khúc nóng (bánh khúc)", "sang", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🍙"],
-  ["Xôi ngũ sắc", "sang", "nguoi", "kho", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🌈"],
-  ["Bánh cuốn nóng chả quế", "sang", "nong", "kho", "thanh-dam", "sang", "vua", "healthy", "30.000đ - 45.000đ", "🥟"],
-  ["Bánh cuốn trứng Lạng Sơn", "sang", "nong", "nuoc", "thanh-dam", "sang", "vua", "healthy", "30.000đ - 45.000đ", "🥚"],
-  ["Bánh ướt lòng gà Đà Lạt", "sang", "nguoi", "kho", "chua-cay", "sang", "vua", "giai-nhiet", "35.000đ - 50.000đ", "🍗"],
-  ["Bánh giò nóng giò lụa", "sang", "nong", "kho", "thanh-dam", "sang", "re", "healthy", "20.000đ - 30.000đ", "🥟"],
-  ["Bánh bao nhân thịt trứng cút", "sang", "nong", "kho", "thanh-dam", "sang", "re", "no-bung", "15.000đ - 25.000đ", "🥟"],
-  ["Cháo sườn quẩy ruốc", "sang", "nong", "nuoc", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🥣"],
-  ["Cháo trai hành răm", "sang", "nong", "nuoc", "thanh-dam", "vat", "re", "healthy", "25.000đ - 35.000đ", "🐚"],
-  ["Cháo gà xé phay", "sang", "nong", "nuoc", "thanh-dam", "chinh", "vua", "healthy", "35.000đ - 50.000đ", "🍗"],
-  ["Cháo lòng dồi sụn", "sang", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🥣"],
-  ["Cháo ếch Singapore", "sang", "nong", "nuoc", "chua-cay", "vat", "cao", "no-bung", "55.000đ - 80.000đ", "🐸"],
+  ["Bánh mì pate trứng chả", "banh-mi", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🥖"],
+  ["Bánh mì chảo đầy đủ", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🍳"],
+  ["Bánh mì sốt vang", "banh-mi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🍲"],
+  ["Bánh mì thịt xiên nướng", "banh-mi", "nong", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🍢"],
+  ["Bánh mì dân tổ", "banh-mi", "nong", "kho", "dam-da", "vat", "re", "no-bung", "25.000đ - 35.000đ", "🥖"],
+  ["Bánh mì heo quay da giòn", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "25.000đ - 40.000đ", "🥓"],
+  ["Bánh mì gà xé sốt bơ", "banh-mi", "nguoi", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🍗"],
+  ["Bánh mì bò kho", "banh-mi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🍲"],
+  ["Bánh mì xíu mại Đà Lạt", "banh-mi", "nong", "nuoc", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🥣"],
+  ["Bánh mì phá lấu", "banh-mi", "nong", "nuoc", "dam-da", "vat", "vua", "no-bung", "30.000đ - 45.000đ", "🥘"],
+  ["Bánh mì que Hải Phòng", "banh-mi", "nong", "kho", "chua-cay", "vat", "re", "healthy", "15.000đ - 25.000đ", "🥖"],
+  ["Bánh mì Thổ Nhĩ Kỳ (Doner Kebab)", "banh-mi", "nong", "kho", "dam-da", "sang", "re", "no-bung", "25.000đ - 35.000đ", "🥙"],
+  ["Xôi xéo hành phi ruốc", "banh-mi", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🍚"],
+  ["Xôi thịt kho trứng cút", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "30.000đ - 45.000đ", "🥚"],
+  ["Xôi gà nấm xì dầu", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🍗"],
+  ["Xôi chả mực Hạ Long", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "40.000đ - 55.000đ", "🦑"],
+  ["Xôi chim bồ câu", "banh-mi", "nong", "kho", "dam-da", "sang", "vua", "no-bung", "45.000đ - 65.000đ", "🐦"],
+  ["Xôi lòng gà trứng non", "banh-mi", "nong", "kho", "dam-da", "vat", "vua", "no-bung", "35.000đ - 50.000đ", "🍳"],
+  ["Xôi khúc nóng (bánh khúc)", "banh-mi", "nong", "kho", "dam-da", "sang", "re", "no-bung", "20.000đ - 30.000đ", "🍙"],
+  ["Xôi ngũ sắc", "banh-mi", "nguoi", "kho", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🌈"],
+  ["Bánh cuốn nóng chả quế", "banh-mi", "nong", "kho", "thanh-dam", "sang", "vua", "healthy", "30.000đ - 45.000đ", "🥟"],
+  ["Bánh cuốn trứng Lạng Sơn", "banh-mi", "nong", "nuoc", "thanh-dam", "sang", "vua", "healthy", "30.000đ - 45.000đ", "🥚"],
+  ["Bánh ướt lòng gà Đà Lạt", "banh-mi", "nguoi", "kho", "chua-cay", "sang", "vua", "giai-nhiet", "35.000đ - 50.000đ", "🍗"],
+  ["Bánh giò nóng giò lụa", "banh-mi", "nong", "kho", "thanh-dam", "sang", "re", "healthy", "20.000đ - 30.000đ", "🥟"],
+  ["Bánh bao nhân thịt trứng cút", "banh-mi", "nong", "kho", "thanh-dam", "sang", "re", "no-bung", "15.000đ - 25.000đ", "🥟"],
+  ["Cháo sườn quẩy ruốc", "banh-mi", "nong", "nuoc", "thanh-dam", "sang", "re", "healthy", "25.000đ - 35.000đ", "🥣"],
+  ["Cháo trai hành răm", "banh-mi", "nong", "nuoc", "thanh-dam", "vat", "re", "healthy", "25.000đ - 35.000đ", "🐚"],
+  ["Cháo gà xé phay", "banh-mi", "nong", "nuoc", "thanh-dam", "chinh", "vua", "healthy", "35.000đ - 50.000đ", "🍗"],
+  ["Cháo lòng dồi sụn", "banh-mi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "35.000đ - 50.000đ", "🥣"],
+  ["Cháo ếch Singapore", "banh-mi", "nong", "nuoc", "chua-cay", "vat", "cao", "no-bung", "55.000đ - 80.000đ", "🐸"],
   ["Bánh xèo miền Tây", "cuon", "nong", "kho", "dam-da", "chinh", "vua", "nhom", "40.000đ - 60.000đ", "🥞"],
   ["Bánh xèo nem lụi miền Trung", "cuon", "nong", "kho", "dam-da", "chinh", "vua", "nhom", "40.000đ - 60.000đ", "🥞"],
   ["Bánh khọt Vũng Tàu", "cuon", "nong", "kho", "dam-da", "vat", "vua", "nhom", "35.000đ - 50.000đ", "🦐"],
@@ -528,8 +562,14 @@ let spinTimer = null;
 const seen = new Set();
 let passed = [];
 let toastTimer = null;
-function showToast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200); }
-function newId() { return "c" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); }
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
 
 /* ---------- Dựng chip & dropdown ---------- */
 function buildControls() {
@@ -557,6 +597,7 @@ function setModalDefaults() {
 function toggleFav(id) {
   const f = foods.find(x => x.id === id);
   if (!f) return;
+  const wasCardFavFocused = document.activeElement?.dataset?.fav === id;
   if (favIds.has(id)) {
     favIds.delete(id);
     showToast(`Đã bỏ "${f.name}" khỏi danh sách đã lưu`);
@@ -565,8 +606,16 @@ function toggleFav(id) {
     showToast(`♥ Đã lưu "${f.name}"`);
   }
   if (!saveFavs()) showToast("Không lưu được vào bộ nhớ trình duyệt.");
-  if (pickedId === id) syncSpotFav(id);
+  if (filters.favOnly && !favIds.has(id) && pickedId === id) {
+    resetPick();
+  } else if (pickedId === id) {
+    syncSpotFav(id);
+  }
   render();
+  if (wasCardFavFocused) {
+    const target = $("food-" + id)?.querySelector("[data-fav]");
+    (target || $("btnFavFilter")).focus({ preventScroll: true });
+  }
 }
 function syncSpotFav(id) {
   const saved = favIds.has(id);
@@ -593,7 +642,10 @@ function getFilteredFoods() {
   const basePool = filters.favOnly ? foods.filter(i => favIds.has(i.id)) : foods;
   const exact = basePool.filter(item => {
     if (q) {
-      const hay = norm([item.name, CAT_LABELS[item.cat], LABELS[item.temp], LABELS[item.type], LABELS[item.taste], LABELS[item.vibe]].join(" "));
+      const hay = norm([
+        item.name, CAT_LABELS[item.cat], LABELS[item.temp], LABELS[item.type],
+        LABELS[item.taste], LABELS[item.meal], LABELS[item.budget], LABELS[item.vibe], item.price
+      ].join(" "));
       if (!hay.includes(q)) return false;
     }
     return ["cat","temp","type","taste","meal","budget","vibe"].every(k => filters[k] === "all" || item[k] === filters[k]);
@@ -656,9 +708,24 @@ function updateRerollState() {
   $("btnRandom").disabled = spinning || currentMatches.length === 0;
   $("btnReroll").disabled = spinning || one;
   $("btnReroll").title = one ? "Chỉ có 1 lựa chọn, không có món nào khác để đổi" : "";
+  $("btnSpotFav").disabled = spinning || !pickedId;
 }
-function stopSpin() { clearInterval(spinTimer); spinTimer = null; updateRerollState(); }
-function resetPick() { stopSpin(); pickedId = null; seen.clear(); passed = []; $("spotHistory").textContent = ""; $("spotlight").classList.remove("show"); }
+function stopSpin() {
+  clearInterval(spinTimer);
+  spinTimer = null;
+  $("spotlight").setAttribute("aria-live", "polite");
+  $("spotlight").setAttribute("aria-busy", "false");
+  updateRerollState();
+}
+function resetPick() {
+  stopSpin();
+  pickedId = null;
+  seen.clear();
+  passed = [];
+  $("spotHistory").textContent = "";
+  $("spotlight").classList.remove("show");
+  updateRerollState();
+}
 
 /* ---------- Sự kiện: bộ lọc ---------- */
 document.querySelectorAll(".chips").forEach(group => {
@@ -703,6 +770,17 @@ function choosePick() {
   if (!cand.length) cand = currentMatches;
   return cand[Math.floor(Math.random() * cand.length)];
 }
+function finishPick(candidate) {
+  stopSpin();
+  const final = currentMatches.find(f => f.id === candidate?.id) || choosePick();
+  if (!final) { resetPick(); render(); return; }
+  pickedId = final.id; seen.add(final.id);
+  showSpot(final, true);
+  const hist = passed.filter(n => n !== final.name);
+  $("spotHistory").textContent = hist.length ? "Đã lướt qua: " + hist.join(" · ") : "";
+  render();
+  $("food-" + pickedId)?.scrollIntoView({ behavior: smooth(), block: "center" });
+}
 function pickRandom() {
   if (!currentMatches.length) return;
   stopSpin();
@@ -710,22 +788,27 @@ function pickRandom() {
   if (prev) passed = [...passed.filter(n => n !== prev.name), prev.name].slice(-5);
   const final = choosePick();
   $("spotlight").classList.add("show");
-  $("btnRandom").disabled = true; $("btnReroll").disabled = true;
+  if (reducedMotion()) {
+    finishPick(final);
+    return;
+  }
+  $("spotlight").setAttribute("aria-live", "off");
+  $("spotlight").setAttribute("aria-busy", "true");
+  $("spotHistory").textContent = "";
+  $("btnRandom").disabled = true; $("btnReroll").disabled = true; $("btnSpotFav").disabled = true;
   let count = 0;
   spinTimer = setInterval(() => {
-    if (++count < 10) { showSpot(currentMatches[Math.floor(Math.random() * currentMatches.length)], false); return; }
-    stopSpin();
-    pickedId = final.id; seen.add(final.id);
-    showSpot(final, true);
-    const hist = passed.filter(n => n !== final.name);
-    $("spotHistory").textContent = hist.length ? "Đã lướt qua: " + hist.join(" · ") : "";
-    render();
-    $("food-" + pickedId)?.scrollIntoView({ behavior: smooth(), block: "center" });
+    if (++count < 10) {
+      if (!currentMatches.length) { resetPick(); render(); return; }
+      showSpot(currentMatches[Math.floor(Math.random() * currentMatches.length)], false);
+      return;
+    }
+    finishPick(final);
   }, 60);
 }
 $("btnRandom").addEventListener("click", pickRandom);
 $("btnReroll").addEventListener("click", pickRandom);
-$("btnSpotFav").addEventListener("click", () => { if (pickedId) toggleFav(pickedId); });
+$("btnSpotFav").addEventListener("click", () => { if (pickedId && spinTimer === null) toggleFav(pickedId); });
 $("btnCloseSpot").addEventListener("click", () => { resetPick(); render(); });
 
 /* ---------- Đặt lại ---------- */
@@ -738,8 +821,7 @@ $("btnReset").addEventListener("click", () => {
   resetPick(); render();
 });
 
-/* ---------- Tương tác trên Grid (Lưu tim / Xóa / Chọn món) ---------- */
-const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+/* ---------- Tương tác trên Grid ---------- */
 function selectFood(f) {
   stopSpin();
   const prev = foods.find(x => x.id === pickedId);
@@ -764,11 +846,18 @@ $("foodGrid").addEventListener("click", e => {
       setTimeout(() => { if (delBtn.isConnected) { delBtn.dataset.arm = ""; delBtn.textContent = "Xóa"; delBtn.classList.remove("confirm"); } }, 3000);
       return;
     }
+    const delIndex = currentMatches.findIndex(x => x.id === f.id);
+    const wasDelFocused = document.activeElement === delBtn;
     foods = foods.filter(x => x.id !== f.id);
     favIds.delete(f.id);
     saveCustom(); saveFavs();
     if (pickedId === f.id) resetPick();
+    else stopSpin();
     render();
+    if (wasDelFocused) {
+      const next = currentMatches[Math.min(delIndex, currentMatches.length - 1)];
+      (next ? $("food-" + next.id) : $("btnOpenModal"))?.focus({ preventScroll: true });
+    }
     return;
   }
 
@@ -793,13 +882,19 @@ function saveFood() {
   if (!name) { $("formError").textContent = "Vui lòng nhập tên món."; return $("newName").focus(); }
   $("formError").textContent = "";
   const cat = $("newCat").value;
-  foods.unshift({
+  const item = {
     id: newId(), custom: true, name, cat,
     temp: $("newTemp").value, type: $("newType").value, taste: $("newTaste").value,
     meal: $("newMeal").value, budget: $("newBudget").value, vibe: $("newVibe").value,
     price: $("newPrice").value.trim() || "30.000đ - 45.000đ",
     emoji: EMOJI_BY_CAT[cat] || "🍽️"
-  });
+  };
+  foods.unshift(item);
+  if (filters.favOnly) {
+    favIds.add(item.id);
+    saveFavs();
+    showToast(`♥ Đã thêm và lưu "${name}" vào danh sách đã lưu`);
+  }
   if (!saveCustom()) showToast("Không lưu được vào bộ nhớ trình duyệt — món này chỉ tồn tại đến khi tải lại trang.");
   $("newName").value = ""; setModalDefaults();
   closeModal(); render();
@@ -810,6 +905,7 @@ $("btnSaveFood").addEventListener("click", saveFood);
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 $("newName").addEventListener("input", () => { $("formError").textContent = ""; });
 $("newName").addEventListener("keydown", e => { if (e.key === "Enter") saveFood(); });
+$("newPrice").addEventListener("keydown", e => { if (e.key === "Enter") saveFood(); });
 document.addEventListener("keydown", e => {
   if (!modal.classList.contains("open")) return;
   if (e.key === "Escape") return closeModal();
