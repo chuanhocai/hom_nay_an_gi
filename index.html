@@ -16,8 +16,9 @@ header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
 .brand-title{font-size:1.75rem;font-weight:700;letter-spacing:-.03em}
 .brand-sub{font-size:.88rem;color:var(--text-secondary);margin-top:4px}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-:where(button,a.btn-link){font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all var(--t)}
+:where(button,a.btn-link){font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all var(--t);touch-action:manipulation}
 button:focus-visible,a.btn-link:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip:focus-visible{outline-offset:-2px}
 button:disabled{opacity:.5;cursor:not-allowed}
 .btn-ghost{color:var(--text-secondary);font-size:.85rem;font-weight:500;padding:9px 14px;border-radius:8px}
 .btn-ghost:hover{color:var(--text);background:var(--surface-2)}
@@ -34,9 +35,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .search-icon{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);pointer-events:none;transition:color var(--t)}
 .search-icon svg{width:18px;height:18px;display:block;transform:translate(1px,1px)}
 .search-wrap:focus-within .search-icon{color:var(--accent)}
-.search-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px 12px 44px;border-radius:10px;font-size:.92rem;outline:none}
+.search-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:12px 16px 12px 44px;border-radius:10px;font-size:.92rem;outline:none;-webkit-appearance:none;appearance:none}
 .search-input:focus{border-color:var(--accent-border)}
 .filter-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;width:100%;overflow:hidden}
+.filter-hint{font-size:.76rem;color:var(--text-muted);margin-bottom:14px}
 .filter-row{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(42,39,36,.55)}
 .filter-row:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
 .filter-title{min-width:115px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);flex-shrink:0}
@@ -67,7 +69,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .fallback-banner{display:none;background:var(--surface);border-left:2px solid var(--gold);padding:10px 14px;margin-bottom:16px;font-size:.83rem;color:var(--text-secondary);border-radius:0 8px 8px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
 .empty{color:var(--text-muted);grid-column:1/-1;text-align:center;padding:40px 0}
-.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;scroll-margin-top:145px;transition:border-color var(--t),transform var(--t);cursor:pointer}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;scroll-margin-top:145px;transition:border-color var(--t),transform var(--t);cursor:pointer;touch-action:manipulation}
 .card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.picked{border-color:var(--accent);background:linear-gradient(180deg,rgba(224,122,56,.08),var(--surface));animation:pickGlow .9s ease-out}
@@ -117,6 +119,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .chips{display:flex;flex-wrap:nowrap;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;background:var(--bg);border-color:var(--border)}
+  .chip.active{background:var(--accent-soft);border-color:var(--accent-border)}
   .grid{grid-template-columns:1fr}
   .spotlight{padding:14px 16px;gap:10px}
   .spot-name{font-size:1.12rem}
@@ -124,7 +127,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .spot-actions .btn-accent{flex:1}
   .card{scroll-margin-top:185px}
   .field-row{grid-template-columns:1fr}
+  .search-input,.field input,.field select{font-size:16px}
   .btn-top{bottom:20px;right:20px}
+  .toast{bottom:80px}
 }
 </style>
 </head>
@@ -153,6 +158,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <input type="search" id="searchInput" class="search-input" aria-label="Tìm kiếm món ăn, thức uống" placeholder="Tìm kiếm món ăn, thức uống..." />
     </div>
     <div class="filter-box">
+      <p class="filter-hint">Mỗi nhóm chọn được nhiều mục — món chỉ cần khớp một trong các mục đã chọn của nhóm đó.</p>
       <div class="filter-row"><span class="filter-title">Danh mục</span><div class="chips" data-filter="cat" id="catChips"></div></div>
       <div class="filter-row"><span class="filter-title">Nhiệt độ</span><div class="chips" data-filter="temp"></div></div>
       <div class="filter-row"><span class="filter-title">Hình thức</span><div class="chips" data-filter="type"></div></div>
@@ -254,6 +260,7 @@ const LABELS = {
   "no-bung":"No chắc bụng",healthy:"Nhẹ bụng","giai-nhiet":"Giải nhiệt",nhom:"Đi nhóm"
 };
 const EMOJI_BY_CAT = {"trang-mieng":"🍰",com:"🍛",soi:"🍜","banh-mi":"🥖",cuon:"🌯","au-a":"🍝","an-vat":"🍢","lau-nuong":"🍲"};
+const MULTI = ["cat","temp","type","taste","meal","budget","vibe"];   // các nhóm lọc chọn được nhiều mục
 
 /* ---------- Tiện ích ---------- */
 const $ = id => document.getElementById(id);
@@ -263,12 +270,15 @@ const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = se
 const validOpt = (k, v, def) => OPTIONS[k].some(([opt]) => opt === v) ? v : def;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const smooth = () => reducedMotion() ? "auto" : "smooth";
+// Từ khóa tìm quán: lấy tên đầu tiên nếu món có nhiều tên ("A / B"), bỏ phần trong ngoặc
+const searchTerm = f => f.name.split(" / ")[0].replace(/\s*\([^)]*\)/g, "").trim();
 
 const STORE_KEY = "customFoods_v3";
 const FAV_KEY = "favFoods_v1";
 
 function newId() { return "c" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); }
 
+let migrated = false;   // true nếu dữ liệu cũ phải chuyển đổi (id/danh mục) => lưu lại 1 lần
 function loadCustom() {
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
@@ -278,6 +288,7 @@ function loadCustom() {
       .map(f => {
         const mappedCat = f.cat === "sang" ? "banh-mi" : f.cat;
         const cat = CAT_LABELS[mappedCat] ? mappedCat : "trang-mieng";
+        if (cat !== f.cat || typeof f.id !== "string" || !f.id) migrated = true;
         return {
           id: typeof f.id === "string" && f.id ? f.id : newId(),
           custom: true,
@@ -351,7 +362,7 @@ const RAW_FOODS = [
   ["Cơm thịt heo chiên xù Nhật (Katsudon)", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🍱"],
   ["Cơm bò hầm hành tây Nhật (Gyudon)", "com", "nong", "kho", "ngot", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🥩"],
   ["Cơm cà ri gà Nhật Bản", "com", "nong", "kho", "dam-da", "chinh", "vua", "no-bung", "55.000đ - 75.000đ", "🍛"],
-  ["Cơm chay thập cẩm", "com", "nguoi", "kho", "thanh-dam", "chinh", "vua", "healthy", "25.000đ - 40.000đ", "🥗"],
+  ["Cơm chay thập cẩm", "com", "nguoi", "kho", "thanh-dam", "chinh", "re", "healthy", "25.000đ - 40.000đ", "🥗"],
   ["Phở bò tái chín", "soi", "nong", "nuoc", "thanh-dam", "sang", "vua", "no-bung", "45.000đ - 65.000đ", "🍜"],
   ["Phở bò sốt vang", "soi", "nong", "nuoc", "dam-da", "sang", "vua", "no-bung", "50.000đ - 70.000đ", "🍲"],
   ["Phở gà ta chặt", "soi", "nong", "nuoc", "thanh-dam", "sang", "vua", "healthy", "45.000đ - 65.000đ", "🍗"],
@@ -554,8 +565,12 @@ let foods = [
   ...RAW_FOODS.map((f, i) => ({ id: "b" + (i + 1), name: f[0], cat: f[1], temp: f[2], type: f[3], taste: f[4], meal: f[5], budget: f[6], vibe: f[7], price: f[8], emoji: f[9] }))
 ];
 const favIds = loadFavs();
+if (migrated) saveCustom();
 
-const filters = { cat:"all", temp:"all", type:"all", taste:"all", meal:"all", budget:"all", vibe:"all", search:"", favOnly:false };
+// Mỗi nhóm lọc là một Set: rỗng = "Tất cả"; có phần tử = khớp một trong các giá trị đã chọn
+const filters = { search: "", favOnly: false };
+MULTI.forEach(k => filters[k] = new Set());
+
 let currentMatches = [];
 let pickedId = null;
 let spinTimer = null;
@@ -577,6 +592,8 @@ function buildControls() {
     Object.entries(CAT_LABELS).map(([v, l]) => `<button class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
   document.querySelectorAll(".chips[data-filter]").forEach(g => {
     const key = g.dataset.filter;
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", g.previousElementSibling.textContent + " (chọn được nhiều mục)");
     if (key === "cat") return;
     g.innerHTML = `<button class="chip active" data-val="all" aria-pressed="true">${ALL_LABEL[key] || "Tất cả"}</button>` +
       OPTIONS[key].map(([v, l]) => `<button class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
@@ -591,6 +608,17 @@ function setModalDefaults() {
   $("newCat").value = "trang-mieng"; $("newTemp").value = "lanh"; $("newType").value = "kho"; $("newTaste").value = "ngot";
   $("newMeal").value = "vat"; $("newBudget").value = "vua"; $("newVibe").value = "giai-nhiet";
   $("newPrice").value = "30.000đ - 45.000đ";
+}
+// Đồng bộ trạng thái sáng/tắt của chip theo filters
+function syncChips() {
+  document.querySelectorAll(".chips[data-filter]").forEach(g => {
+    const set = filters[g.dataset.filter];
+    g.querySelectorAll(".chip").forEach(c => {
+      const on = c.dataset.val === "all" ? set.size === 0 : set.has(c.dataset.val);
+      c.classList.toggle("active", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+  });
 }
 
 /* ---------- Lưu / Bỏ lưu món yêu thích ---------- */
@@ -629,34 +657,31 @@ function syncSpotFav(id) {
 function updateFilterSummary() {
   const parts = [];
   if (filters.favOnly) parts.push("Món đã lưu");
-  Object.entries(filters).forEach(([k, v]) => {
-    if (k === "search" || k === "favOnly" || v === "all") return;
-    parts.push(k === "cat" ? CAT_LABELS[v] : LABELS[v]);
+  MULTI.forEach(k => {
+    if (filters[k].size) parts.push([...filters[k]].map(v => k === "cat" ? CAT_LABELS[v] : LABELS[v]).join(" / "));
   });
   if (filters.search.trim()) parts.push(`"${filters.search.trim()}"`);
   $("activeFilterSummary").textContent = parts.length ? "Đang lọc: " + parts.join(" · ") : "Đang hiển thị toàn bộ thực đơn";
 }
 
 function getFilteredFoods() {
-  const q = norm(filters.search.trim());
+  // Tìm theo tên món, không dấu; nhiều từ thì món phải chứa đủ tất cả các từ
+  const tokens = norm(filters.search.trim()).split(/\s+/).filter(Boolean);
   const basePool = filters.favOnly ? foods.filter(i => favIds.has(i.id)) : foods;
   const exact = basePool.filter(item => {
-    if (q) {
-      const hay = norm([
-        item.name, CAT_LABELS[item.cat], LABELS[item.temp], LABELS[item.type],
-        LABELS[item.taste], LABELS[item.meal], LABELS[item.budget], LABELS[item.vibe], item.price
-      ].join(" "));
-      if (!hay.includes(q)) return false;
+    if (tokens.length) {
+      const n = norm(item.name);
+      if (!tokens.every(t => n.includes(t))) return false;
     }
-    return ["cat","temp","type","taste","meal","budget","vibe"].every(k => filters[k] === "all" || item[k] === filters[k]);
+    return MULTI.every(k => !filters[k].size || filters[k].has(item[k]));
   });
-  if (q || filters.favOnly || exact.length >= 1) return { list: exact, fallback: false };
+  if (tokens.length || filters.favOnly || exact.length >= 1) return { list: exact, fallback: false };
 
-  const pool = filters.cat === "all" ? basePool : basePool.filter(i => i.cat === filters.cat);
+  const pool = filters.cat.size ? basePool.filter(i => filters.cat.has(i.cat)) : basePool;
   const W = { temp:2, type:2, taste:2, meal:1, budget:1, vibe:1 };
   const scored = pool.map(item => {
     let score = 0;
-    for (const k in W) if (filters[k] !== "all" && item[k] === filters[k]) score += W[k];
+    for (const k in W) if (filters[k].has(item[k])) score += W[k];
     return { item, score };
   }).sort((a, b) => b.score - a.score);
   return { list: scored.slice(0, 8).map(s => s.item), fallback: true };
@@ -727,15 +752,17 @@ function resetPick() {
   updateRerollState();
 }
 
-/* ---------- Sự kiện: bộ lọc ---------- */
+/* ---------- Sự kiện: bộ lọc (chọn nhiều) ---------- */
 document.querySelectorAll(".chips").forEach(group => {
   group.addEventListener("click", e => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
-    group.querySelectorAll(".chip").forEach(c => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
-    btn.classList.add("active"); btn.setAttribute("aria-pressed", "true");
-    filters[group.dataset.filter] = btn.dataset.val;
-    resetPick(); render();
+    const set = filters[group.dataset.filter];
+    const val = btn.dataset.val;
+    if (val === "all") set.clear();                 // "Tất cả" = bỏ chọn cả nhóm
+    else if (set.has(val)) set.delete(val);         // bấm lần nữa để bỏ chọn
+    else set.add(val);
+    syncChips(); resetPick(); render();
   });
 });
 
@@ -756,7 +783,7 @@ $("btnToggleAdv").addEventListener("click", () => {
 function showSpot(f, full) {
   $("spotTitle").textContent = `${f.emoji} ${f.name}`;
   $("spotMeta").textContent = [CAT_LABELS[f.cat], f.price].concat(full ? [LABELS[f.temp], LABELS[f.vibe]] : []).join(" • ");
-  const q = encodeURIComponent(f.name);
+  const q = encodeURIComponent(searchTerm(f));
   $("btnFindMap").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
   $("btnOrderGrab").href = `https://food.grab.com/vn/vi/restaurants?search=${q}`;
   syncSpotFav(f.id);
@@ -788,10 +815,7 @@ function pickRandom() {
   if (prev) passed = [...passed.filter(n => n !== prev.name), prev.name].slice(-5);
   const final = choosePick();
   $("spotlight").classList.add("show");
-  if (reducedMotion()) {
-    finishPick(final);
-    return;
-  }
+  if (reducedMotion()) { finishPick(final); return; }
   $("spotlight").setAttribute("aria-live", "off");
   $("spotlight").setAttribute("aria-busy", "true");
   $("spotHistory").textContent = "";
@@ -813,12 +837,10 @@ $("btnCloseSpot").addEventListener("click", () => { resetPick(); render(); });
 
 /* ---------- Đặt lại ---------- */
 $("btnReset").addEventListener("click", () => {
-  Object.keys(filters).forEach(k => filters[k] = k === "search" ? "" : k === "favOnly" ? false : "all");
+  MULTI.forEach(k => filters[k].clear());
+  filters.search = ""; filters.favOnly = false;
   $("searchInput").value = "";
-  document.querySelectorAll(".chips").forEach(g => g.querySelectorAll(".chip").forEach((c, i) => {
-    c.classList.toggle("active", i === 0); c.setAttribute("aria-pressed", String(i === 0));
-  }));
-  resetPick(); render();
+  syncChips(); resetPick(); render();
 });
 
 /* ---------- Tương tác trên Grid ---------- */
@@ -851,8 +873,8 @@ $("foodGrid").addEventListener("click", e => {
     foods = foods.filter(x => x.id !== f.id);
     favIds.delete(f.id);
     saveCustom(); saveFavs();
-    if (pickedId === f.id) resetPick();
-    else stopSpin();
+    // Đang quay dở hoặc xóa đúng món đang gợi ý => đóng thanh gợi ý, tránh kẹt ở khung quay giữa chừng
+    if (pickedId === f.id || spinTimer !== null) resetPick();
     render();
     if (wasDelFocused) {
       const next = currentMatches[Math.min(delIndex, currentMatches.length - 1)];
@@ -890,14 +912,13 @@ function saveFood() {
     emoji: EMOJI_BY_CAT[cat] || "🍽️"
   };
   foods.unshift(item);
-  if (filters.favOnly) {
-    favIds.add(item.id);
-    saveFavs();
-    showToast(`♥ Đã thêm và lưu "${name}" vào danh sách đã lưu`);
-  }
-  if (!saveCustom()) showToast("Không lưu được vào bộ nhớ trình duyệt — món này chỉ tồn tại đến khi tải lại trang.");
+  if (filters.favOnly) { favIds.add(item.id); saveFavs(); }
+  const stored = saveCustom();
   $("newName").value = ""; setModalDefaults();
   closeModal(); render();
+  if (!stored) showToast("Không lưu được vào bộ nhớ trình duyệt — món này chỉ tồn tại đến khi tải lại trang.");
+  else if (!currentMatches.some(f => f.id === item.id)) showToast(`Đã thêm "${name}" — đang bị ẩn do bộ lọc hiện tại`);
+  else showToast(`Đã thêm "${name}"`);
 }
 $("btnOpenModal").addEventListener("click", openModal);
 $("btnCloseModal").addEventListener("click", closeModal);
