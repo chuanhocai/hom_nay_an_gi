@@ -54,6 +54,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #activeFilterSummary{font-size:.76rem;color:var(--text-muted)}
 .spotlight{display:none;position:sticky;top:14px;z-index:80;background:rgba(23,22,20,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--accent-border);border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 12px 32px rgba(0,0,0,.6)}
 .spotlight.show{display:flex}
+.spotlight[aria-busy="true"] .spot-actions a.btn-link{pointer-events:none;opacity:.5}
 .spot-info{min-width:220px;flex:1}
 .spot-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
 .spot-name{font-size:1.28rem;font-weight:700;letter-spacing:-.02em;margin:2px 0}
@@ -69,7 +70,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .fallback-banner{display:none;background:var(--surface);border-left:2px solid var(--gold);padding:10px 14px;margin-bottom:16px;font-size:.83rem;color:var(--text-secondary);border-radius:0 8px 8px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
 .empty{color:var(--text-muted);grid-column:1/-1;text-align:center;padding:40px 0}
-.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;scroll-margin-top:145px;transition:border-color var(--t),transform var(--t);cursor:pointer;touch-action:manipulation}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;scroll-margin-top:160px;transition:border-color var(--t),transform var(--t);cursor:pointer;touch-action:manipulation}
 .card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card.picked{border-color:var(--accent);background:linear-gradient(180deg,rgba(224,122,56,.08),var(--surface));animation:pickGlow .9s ease-out}
@@ -90,7 +91,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .btn-del:hover{color:#ff6b6b;background:var(--surface-2)}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;padding:16px}
 .modal-overlay.open{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:440px;max-height:92vh;overflow-y:auto;padding:24px}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);width:100%;max-width:440px;max-height:92vh;max-height:92dvh;overflow-y:auto;padding:24px}
 .modal h3{font-size:1.12rem;font-weight:600;margin-bottom:16px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:.78rem;color:var(--text-secondary);margin-bottom:5px}
@@ -125,7 +126,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .spot-name{font-size:1.12rem}
   .spot-actions{width:100%}
   .spot-actions .btn-accent{flex:1}
-  .card{scroll-margin-top:185px}
+  .card{scroll-margin-top:230px}
   .field-row{grid-template-columns:1fr}
   .search-input,.field input,.field select{font-size:16px}
   .btn-top{bottom:20px;right:20px}
@@ -141,9 +142,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <p class="brand-sub">Chạm nhẹ tiêu chí, tìm món hợp ý</p>
     </div>
     <div class="header-actions">
-      <button class="btn-ghost" id="btnReset">Đặt lại</button>
-      <button class="btn-outline" id="btnOpenModal">+ Thêm món</button>
-      <button class="btn-accent" id="btnRandom">🎲 Chọn ngẫu nhiên</button>
+      <button type="button" class="btn-ghost" id="btnReset">Đặt lại</button>
+      <button type="button" class="btn-outline" id="btnOpenModal">+ Thêm món</button>
+      <button type="button" class="btn-accent" id="btnRandom">🎲 Chọn ngẫu nhiên</button>
     </div>
   </header>
 
@@ -169,7 +170,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="filter-row"><span class="filter-title">Đặc tính</span><div class="chips" data-filter="vibe"></div></div>
       </div>
       <div class="toggle-advanced">
-        <button class="btn-toggle-adv" id="btnToggleAdv" aria-expanded="true">Thu gọn bộ lọc nâng cao ↑</button>
+        <button type="button" class="btn-toggle-adv" id="btnToggleAdv" aria-expanded="true">Thu gọn bộ lọc nâng cao ↑</button>
         <span id="activeFilterSummary">Đang hiển thị toàn bộ thực đơn</span>
       </div>
     </div>
@@ -183,7 +184,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="spot-history" id="spotHistory"></div>
     </div>
     <div class="spot-actions">
-      <button class="btn-outline btn-fav-spot" id="btnSpotFav" aria-pressed="false">♡ Lưu món</button>
+      <button type="button" class="btn-outline btn-fav-spot" id="btnSpotFav" aria-pressed="false">♡ Lưu món</button>
       <a class="btn-link btn-outline" id="btnFindMap" href="#" target="_blank" rel="noopener noreferrer">📍 Tìm quán</a>
       <a class="btn-link btn-grab" id="btnOrderGrab" href="#" target="_blank" rel="noopener noreferrer">
         <svg class="grab-logo" viewBox="0 0 62 24" fill="none" aria-hidden="true">
@@ -194,14 +195,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </svg>
         <span>Đặt món</span>
       </a>
-      <button class="btn-accent" id="btnReroll">↻ Đổi món</button>
-      <button class="btn-close-spot" id="btnCloseSpot" title="Đóng thanh gợi ý" aria-label="Đóng thanh gợi ý">✕</button>
+      <button type="button" class="btn-accent" id="btnReroll">↻ Đổi món</button>
+      <button type="button" class="btn-close-spot" id="btnCloseSpot" title="Đóng thanh gợi ý" aria-label="Đóng thanh gợi ý">✕</button>
     </div>
   </div>
 
   <div class="status-bar">
     <div id="resultsCount" aria-live="polite"></div>
-    <button class="btn-fav-filter" id="btnFavFilter" aria-pressed="false">♥ Món đã lưu (0)</button>
+    <button type="button" class="btn-fav-filter" id="btnFavFilter" aria-pressed="false">♥ Món đã lưu (0)</button>
   </div>
   <div class="fallback-banner" id="fallbackNote"></div>
   <main class="grid" id="foodGrid"></main>
@@ -229,14 +230,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
     <p class="form-error" id="formError" role="alert"></p>
     <div class="modal-foot">
-      <button class="btn-ghost" id="btnCloseModal">Hủy</button>
-      <button class="btn-accent" id="btnSaveFood">Lưu món</button>
+      <button type="button" class="btn-ghost" id="btnCloseModal">Hủy</button>
+      <button type="button" class="btn-accent" id="btnSaveFood">Lưu món</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<button class="btn-top" id="btnBackToTop" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
+<button type="button" class="btn-top" id="btnBackToTop" title="Lên đầu trang" aria-label="Lên đầu trang">↑</button>
 
 <script>
 /* ---------- Nhãn & tuỳ chọn ---------- */
@@ -260,17 +261,21 @@ const LABELS = {
   "no-bung":"No chắc bụng",healthy:"Nhẹ bụng","giai-nhiet":"Giải nhiệt",nhom:"Đi nhóm"
 };
 const EMOJI_BY_CAT = {"trang-mieng":"🍰",com:"🍛",soi:"🍜","banh-mi":"🥖",cuon:"🌯","au-a":"🍝","an-vat":"🍢","lau-nuong":"🍲"};
-const MULTI = ["cat","temp","type","taste","meal","budget","vibe"];   // các nhóm lọc chọn được nhiều mục
+const MULTI = ["cat","temp","type","taste","meal","budget","vibe"];
 
 /* ---------- Tiện ích ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
-const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const debounce = (fn, ms) => {
+  let t;
+  const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+  d.cancel = () => clearTimeout(t);
+  return d;
+};
 const validOpt = (k, v, def) => OPTIONS[k].some(([opt]) => opt === v) ? v : def;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const smooth = () => reducedMotion() ? "auto" : "smooth";
-// Từ khóa tìm quán: lấy tên đầu tiên nếu món có nhiều tên ("A / B"), bỏ phần trong ngoặc
 const searchTerm = f => f.name.split(" / ")[0].replace(/\s*\([^)]*\)/g, "").trim();
 
 const STORE_KEY = "customFoods_v3";
@@ -278,7 +283,7 @@ const FAV_KEY = "favFoods_v1";
 
 function newId() { return "c" + (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 8)); }
 
-let migrated = false;   // true nếu dữ liệu cũ phải chuyển đổi (id/danh mục) => lưu lại 1 lần
+let migrated = false;
 function loadCustom() {
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
@@ -567,7 +572,14 @@ let foods = [
 const favIds = loadFavs();
 if (migrated) saveCustom();
 
-// Mỗi nhóm lọc là một Set: rỗng = "Tất cả"; có phần tử = khớp một trong các giá trị đã chọn
+// Dọn các ID yêu thích "mồ côi" nếu món custom tương ứng không còn tồn tại
+const validIds = new Set(foods.map(f => f.id));
+let favPruned = false;
+for (const id of [...favIds]) {
+  if (!validIds.has(id)) { favIds.delete(id); favPruned = true; }
+}
+if (favPruned) saveFavs();
+
 const filters = { search: "", favOnly: false };
 MULTI.forEach(k => filters[k] = new Set());
 
@@ -588,15 +600,15 @@ function showToast(msg) {
 
 /* ---------- Dựng chip & dropdown ---------- */
 function buildControls() {
-  $("catChips").innerHTML = `<button class="chip active" data-val="all" aria-pressed="true" id="chipAllCat"></button>` +
-    Object.entries(CAT_LABELS).map(([v, l]) => `<button class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
+  $("catChips").innerHTML = `<button type="button" class="chip active" data-val="all" aria-pressed="true" id="chipAllCat"></button>` +
+    Object.entries(CAT_LABELS).map(([v, l]) => `<button type="button" class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
   document.querySelectorAll(".chips[data-filter]").forEach(g => {
     const key = g.dataset.filter;
     g.setAttribute("role", "group");
     g.setAttribute("aria-label", g.previousElementSibling.textContent + " (chọn được nhiều mục)");
     if (key === "cat") return;
-    g.innerHTML = `<button class="chip active" data-val="all" aria-pressed="true">${ALL_LABEL[key] || "Tất cả"}</button>` +
-      OPTIONS[key].map(([v, l]) => `<button class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
+    g.innerHTML = `<button type="button" class="chip active" data-val="all" aria-pressed="true">${ALL_LABEL[key] || "Tất cả"}</button>` +
+      OPTIONS[key].map(([v, l]) => `<button type="button" class="chip" data-val="${v}" aria-pressed="false">${esc(l)}</button>`).join("");
   });
   $("newCat").innerHTML = Object.entries(CAT_LABELS).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   for (const k of ["temp","type","taste","meal","budget","vibe"]) {
@@ -609,7 +621,6 @@ function setModalDefaults() {
   $("newMeal").value = "vat"; $("newBudget").value = "vua"; $("newVibe").value = "giai-nhiet";
   $("newPrice").value = "30.000đ - 45.000đ";
 }
-// Đồng bộ trạng thái sáng/tắt của chip theo filters
 function syncChips() {
   document.querySelectorAll(".chips[data-filter]").forEach(g => {
     const set = filters[g.dataset.filter];
@@ -626,6 +637,7 @@ function toggleFav(id) {
   const f = foods.find(x => x.id === id);
   if (!f) return;
   const wasCardFavFocused = document.activeElement?.dataset?.fav === id;
+  const wasSpotFavFocused = document.activeElement === $("btnSpotFav");
   if (favIds.has(id)) {
     favIds.delete(id);
     showToast(`Đã bỏ "${f.name}" khỏi danh sách đã lưu`);
@@ -643,6 +655,8 @@ function toggleFav(id) {
   if (wasCardFavFocused) {
     const target = $("food-" + id)?.querySelector("[data-fav]");
     (target || $("btnFavFilter")).focus({ preventScroll: true });
+  } else if (wasSpotFavFocused && !$("spotlight").classList.contains("show")) {
+    $("btnFavFilter").focus({ preventScroll: true });
   }
 }
 function syncSpotFav(id) {
@@ -665,7 +679,6 @@ function updateFilterSummary() {
 }
 
 function getFilteredFoods() {
-  // Tìm theo tên món, không dấu; nhiều từ thì món phải chứa đủ tất cả các từ
   const tokens = norm(filters.search.trim()).split(/\s+/).filter(Boolean);
   const basePool = filters.favOnly ? foods.filter(i => favIds.has(i.id)) : foods;
   const exact = basePool.filter(item => {
@@ -690,18 +703,18 @@ function getFilteredFoods() {
 function foodCard(f) {
   const isFav = favIds.has(f.id);
   const tags = [f.temp, f.taste, f.vibe].map(k => `<span class="tag">${esc(LABELS[k] || "")}</span>`).join("");
-  const del = f.custom ? `<span class="tag mine">Của bạn</span><button class="btn-del" data-del="${esc(f.id)}" aria-label="Xóa món ${esc(f.name)}">Xóa</button>` : "";
+  const del = f.custom ? `<span class="tag mine">Của bạn</span><button type="button" class="btn-del" data-del="${esc(f.id)}" aria-label="Xóa món ${esc(f.name)}">Xóa</button>` : "";
   return `<article class="card ${f.id === pickedId ? "picked" : ""}" id="food-${esc(f.id)}" data-id="${esc(f.id)}" tabindex="0">
     <div>
       <div class="card-head">
         <span class="card-emoji">${esc(f.emoji)}</span>
         <div class="card-head-right">
           <span class="card-price">${esc(f.price)}</span>
-          <button class="btn-fav ${isFav ? "saved" : ""}" data-fav="${esc(f.id)}" aria-pressed="${isFav}" title="${isFav ? "Bỏ lưu món" : "Lưu món yêu thích"}" aria-label="${isFav ? "Bỏ lưu" : "Lưu"} ${esc(f.name)}">${isFav ? "♥" : "♡"}</button>
+          <button type="button" class="btn-fav ${isFav ? "saved" : ""}" data-fav="${esc(f.id)}" aria-pressed="${isFav}" title="${isFav ? "Bỏ lưu món" : "Lưu món yêu thích"}" aria-label="${isFav ? "Bỏ lưu" : "Lưu"} ${esc(f.name)}">${isFav ? "♥" : "♡"}</button>
         </div>
       </div>
       <div class="card-cat">${esc(CAT_LABELS[f.cat] || f.cat)}</div>
-      <h3 class="card-name">${esc(f.name)}</h3>
+      <h2 class="card-name">${esc(f.name)}</h2>
     </div>
     <div class="card-tags">${tags}${del}</div>
   </article>`;
@@ -759,8 +772,8 @@ document.querySelectorAll(".chips").forEach(group => {
     if (!btn) return;
     const set = filters[group.dataset.filter];
     const val = btn.dataset.val;
-    if (val === "all") set.clear();                 // "Tất cả" = bỏ chọn cả nhóm
-    else if (set.has(val)) set.delete(val);         // bấm lần nữa để bỏ chọn
+    if (val === "all") set.clear();
+    else if (set.has(val)) set.delete(val);
     else set.add(val);
     syncChips(); resetPick(); render();
   });
@@ -771,7 +784,18 @@ $("btnFavFilter").addEventListener("click", () => {
   resetPick(); render();
 });
 
-$("searchInput").addEventListener("input", debounce(e => { filters.search = e.target.value; resetPick(); render(); }, 150));
+const applySearch = () => {
+  const val = $("searchInput").value;
+  if (filters.search === val) return;
+  filters.search = val;
+  resetPick();
+  render();
+};
+const debouncedSearch = debounce(applySearch, 150);
+$("searchInput").addEventListener("input", debouncedSearch);
+$("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { debouncedSearch.cancel(); applySearch(); }
+});
 
 $("btnToggleAdv").addEventListener("click", () => {
   const hidden = $("advancedFilters").classList.toggle("hidden");
@@ -806,20 +830,29 @@ function finishPick(candidate) {
   const hist = passed.filter(n => n !== final.name);
   $("spotHistory").textContent = hist.length ? "Đã lướt qua: " + hist.join(" · ") : "";
   render();
-  $("food-" + pickedId)?.scrollIntoView({ behavior: smooth(), block: "center" });
+  const card = $("food-" + pickedId);
+  if (card) {
+    const block = window.innerHeight < 520 ? "end" : "center";
+    card.scrollIntoView({ behavior: smooth(), block });
+  }
 }
 function pickRandom() {
+  // Đồng bộ từ khóa tìm kiếm ngay lập tức nếu người dùng vừa gõ xong và bấm quay
+  debouncedSearch.cancel();
+  applySearch();
   if (!currentMatches.length) return;
   stopSpin();
   const prev = foods.find(f => f.id === pickedId);
   if (prev) passed = [...passed.filter(n => n !== prev.name), prev.name].slice(-5);
   const final = choosePick();
   $("spotlight").classList.add("show");
-  if (reducedMotion()) { finishPick(final); return; }
+  if (reducedMotion() || currentMatches.length === 1) { finishPick(final); return; }
   $("spotlight").setAttribute("aria-live", "off");
   $("spotlight").setAttribute("aria-busy", "true");
   $("spotHistory").textContent = "";
   $("btnRandom").disabled = true; $("btnReroll").disabled = true; $("btnSpotFav").disabled = true;
+  // Hiển thị ngay khung đầu tiên để tránh nháy rỗng hoặc tên món cũ trong 60ms đầu
+  showSpot(currentMatches[Math.floor(Math.random() * currentMatches.length)], false);
   let count = 0;
   spinTimer = setInterval(() => {
     if (++count < 10) {
@@ -833,10 +866,20 @@ function pickRandom() {
 $("btnRandom").addEventListener("click", pickRandom);
 $("btnReroll").addEventListener("click", pickRandom);
 $("btnSpotFav").addEventListener("click", () => { if (pickedId && spinTimer === null) toggleFav(pickedId); });
-$("btnCloseSpot").addEventListener("click", () => { resetPick(); render(); });
+$("btnCloseSpot").addEventListener("click", () => {
+  const prevId = pickedId;
+  resetPick();
+  render();
+  const target = prevId ? $("food-" + prevId) : null;
+  (target || $("btnRandom")).focus({ preventScroll: true });
+});
+document.querySelector(".spot-actions").addEventListener("click", e => {
+  if (spinTimer !== null && e.target.closest("a.btn-link")) e.preventDefault();
+});
 
 /* ---------- Đặt lại ---------- */
 $("btnReset").addEventListener("click", () => {
+  debouncedSearch.cancel();
   MULTI.forEach(k => filters[k].clear());
   filters.search = ""; filters.favOnly = false;
   $("searchInput").value = "";
@@ -873,7 +916,6 @@ $("foodGrid").addEventListener("click", e => {
     foods = foods.filter(x => x.id !== f.id);
     favIds.delete(f.id);
     saveCustom(); saveFavs();
-    // Đang quay dở hoặc xóa đúng món đang gợi ý => đóng thanh gợi ý, tránh kẹt ở khung quay giữa chừng
     if (pickedId === f.id || spinTimer !== null) resetPick();
     render();
     if (wasDelFocused) {
@@ -912,8 +954,8 @@ function saveFood() {
     emoji: EMOJI_BY_CAT[cat] || "🍽️"
   };
   foods.unshift(item);
-  if (filters.favOnly) { favIds.add(item.id); saveFavs(); }
   const stored = saveCustom();
+  if (filters.favOnly && stored) { favIds.add(item.id); saveFavs(); }
   $("newName").value = ""; setModalDefaults();
   closeModal(); render();
   if (!stored) showToast("Không lưu được vào bộ nhớ trình duyệt — món này chỉ tồn tại đến khi tải lại trang.");
